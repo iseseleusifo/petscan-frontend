@@ -1,4 +1,4 @@
-import React from 'react';
+// src/pages/History.tsx
 import { useNavigate } from 'react-router-dom';
 import { useScans } from '../hooks/useScans';
 import { Layout } from '../components/Layout';
@@ -10,12 +10,12 @@ import { formatDate } from '../lib/utils';
 
 export function History() {
   const navigate = useNavigate();
-  const { scans, deleteScan, clearHistory } = useScans();
+  const { scans, clearHistory } = useScans();
 
-  const getOverallStatus = (ingredients: any[]) => {
-    if (ingredients.some(i => i.status === 'avoid')) return 'avoid';
-    if (ingredients.some(i => i.status === 'caution')) return 'caution';
-    return 'safe';
+  const getOverallStatus = (ingredients: { status: string }[]) => {
+    if (ingredients.some(i => i.status === 'avoid')) return 'avoid' as const;
+    if (ingredients.some(i => i.status === 'caution')) return 'caution' as const;
+    return 'safe' as const;
   };
 
   return (

@@ -1,4 +1,4 @@
-import React from 'react';
+// src/pages/ScanResult.tsx
 import { useParams, useNavigate } from 'react-router-dom';
 import { useScans } from '../hooks/useScans';
 import { usePets } from '../hooks/usePets';
@@ -15,7 +15,7 @@ export function ScanResult() {
   const navigate = useNavigate();
   const { getScan } = useScans();
   const { primaryPet } = usePets();
-  
+
   const scan = getScan(id || '');
 
   if (!scan) {
@@ -32,7 +32,7 @@ export function ScanResult() {
   }
 
   const { product } = scan;
-  
+
   const safeCount = product.ingredients.filter(i => i.status === 'safe').length;
   const cautionCount = product.ingredients.filter(i => i.status === 'caution').length;
   const avoidCount = product.ingredients.filter(i => i.status === 'avoid').length;

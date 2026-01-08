@@ -1,23 +1,32 @@
-import React, { useState } from 'react';
+// src/pages/Profile.tsx
+import { useState } from 'react';
 import { usePets } from '../hooks/usePets';
 import { Layout } from '../components/Layout';
-import { Card, CardHeader, CardTitle, CardContent } from '../components/Card';
+import { Card, CardContent } from '../components/Card';
 import { Button } from '../components/Button';
 import { Input } from '../components/Input';
 import { Select } from '../components/Select';
 import { PetAvatar } from '../components/PetAvatar';
 import { Edit2, Save, X, AlertTriangle } from 'lucide-react';
+import { Pet } from '../types';
 
 export function Profile() {
   const { primaryPet, updatePet } = usePets();
   const [editing, setEditing] = useState(false);
-  const [formData, setFormData] = useState(primaryPet || {
+  const [formData, setFormData] = useState<{
+    name: string;
+    type: Pet['type'];
+    breed: string;
+    age: number;
+    weight: number;
+    allergies: string[] | string;
+  }>(primaryPet || {
     name: '',
-    type: 'dog' as const,
+    type: 'dog',
     breed: '',
     age: 0,
     weight: 0,
-    allergies: [] as string[]
+    allergies: []
   });
 
   const petTypes = [
@@ -42,7 +51,7 @@ export function Profile() {
     updatePet(primaryPet.id, {
       ...formData,
       allergies: typeof formData.allergies === 'string' 
-        ? (formData.allergies as string).split(',').map(a => a.trim()).filter(Boolean)
+        ? formData.allergies.split(',').map(a => a.trim()).filter(Boolean)
         : formData.allergies
     });
     setEditing(false);
@@ -90,7 +99,7 @@ export function Profile() {
                   label="Pet Type"
                   options={petTypes}
                   value={formData.type}
-                  onChange={(e) => setFormData({ ...formData, type: e.target.value as any })}
+                  onChange={(e) => setFormData({ ...formData, type: e.target.value as Pet['type'] })}
                 />
                 <Input
                   label="Breed"
@@ -112,7 +121,7 @@ export function Profile() {
                 <Input
                   label="Allergies (comma-separated)"
                   value={Array.isArray(formData.allergies) ? formData.allergies.join(', ') : formData.allergies}
-                  onChange={(e) => setFormData({ ...formData, allergies: e.target.value as any })}
+                  onChange={(e) => setFormData({ ...formData, allergies: e.target.value })}
                 />
                 <div className="flex gap-3 pt-4">
                   <Button variant="secondary" onClick={() => setEditing(false)}>

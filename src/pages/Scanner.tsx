@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+// src/pages/Scanner.tsx
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePets } from '../hooks/usePets';
 import { useScans } from '../hooks/useScans';
@@ -24,7 +25,7 @@ export function Scanner() {
   const handleScan = (code: string) => {
     setError('');
     const product = findProduct(code);
-    
+
     if (!product) {
       setError('Product not found. Try a different barcode or use test mode.');
       return;

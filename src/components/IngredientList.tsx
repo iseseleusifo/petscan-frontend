@@ -1,4 +1,4 @@
-import React from 'react';
+// src/components/IngredientList.tsx
 import { Ingredient } from '../types';
 import { Badge } from './Badge';
 import { CheckCircle, AlertTriangle, XCircle } from 'lucide-react';

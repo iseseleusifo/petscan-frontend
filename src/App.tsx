@@ -1,4 +1,4 @@
-import React from 'react';
+// src/App.tsx
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { usePets } from './hooks/usePets';
 import { Onboarding } from './pages/Onboarding';

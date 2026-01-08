@@ -1,24 +1,23 @@
-import React from 'react';
+// src/pages/Dashboard.tsx
 import { Link, useNavigate } from 'react-router-dom';
 import { usePets } from '../hooks/usePets';
 import { useScans } from '../hooks/useScans';
 import { Layout } from '../components/Layout';
-import { Card, CardHeader, CardTitle, CardContent } from '../components/Card';
+import { Card, CardContent } from '../components/Card';
 import { Button } from '../components/Button';
 import { PetAvatar } from '../components/PetAvatar';
 import { Badge } from '../components/Badge';
 import { Scan, ChevronRight, Clock, AlertTriangle } from 'lucide-react';
-import { formatDate } from '../lib/utils';
 
 export function Dashboard() {
   const navigate = useNavigate();
   const { primaryPet } = usePets();
   const { recentScans } = useScans();
 
-  const getOverallStatus = (ingredients: any[]) => {
-    if (ingredients.some(i => i.status === 'avoid')) return 'avoid';
-    if (ingredients.some(i => i.status === 'caution')) return 'caution';
-    return 'safe';
+  const getOverallStatus = (ingredients: { status: string }[]) => {
+    if (ingredients.some(i => i.status === 'avoid')) return 'avoid' as const;
+    if (ingredients.some(i => i.status === 'caution')) return 'caution' as const;
+    return 'safe' as const;
   };
 
   return (
@@ -85,7 +84,7 @@ export function Dashboard() {
               </Link>
             )}
           </div>
-          
+
           {recentScans.length === 0 ? (
             <Card>
               <CardContent className="text-center py-8 text-gray-500">

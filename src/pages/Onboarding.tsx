@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+// src/pages/Onboarding.tsx
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePets } from '../hooks/usePets';
 import { Button } from '../components/Button';
@@ -7,6 +8,7 @@ import { Select } from '../components/Select';
 import { Card, CardContent } from '../components/Card';
 import { generateId } from '../lib/utils';
 import { PawPrint, ArrowRight } from 'lucide-react';
+import { Pet } from '../types';
 
 export function Onboarding() {
   const navigate = useNavigate();
@@ -14,7 +16,7 @@ export function Onboarding() {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
     name: '',
-    type: 'dog' as const,
+    type: 'dog' as Pet['type'],
     breed: '',
     age: '',
     weight: '',
@@ -30,7 +32,7 @@ export function Onboarding() {
   ];
 
   const handleSubmit = () => {
-    const pet = {
+    const pet: Pet = {
       id: generateId(),
       name: formData.name,
       type: formData.type,
@@ -70,7 +72,7 @@ export function Onboarding() {
                   label="Pet Type"
                   options={petTypes}
                   value={formData.type}
-                  onChange={(e) => setFormData({ ...formData, type: e.target.value as any })}
+                  onChange={(e) => setFormData({ ...formData, type: e.target.value as Pet['type'] })}
                 />
                 <Input
                   label="Breed"

@@ -1,4 +1,4 @@
-import React from 'react';
+// src/components/PetAvatar.tsx
 import { Pet } from '../types';
 import { Dog, Cat, Bird, Rabbit, PawPrint } from 'lucide-react';
 

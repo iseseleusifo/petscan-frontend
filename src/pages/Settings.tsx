@@ -1,4 +1,4 @@
-import React from 'react';
+// src/pages/Settings.tsx
 import { useSettings } from '../hooks/useSettings';
 import { useScans } from '../hooks/useScans';
 import { Layout } from '../components/Layout';
